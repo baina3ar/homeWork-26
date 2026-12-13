@@ -14,9 +14,9 @@ public class Main {
         System.out.printf("| %-43s | %-6s | %-11s | %-20s |%n",
                 "Название", "Год", "Тип", "Режиссёр");
         System.out.println("+---------------------------------------------+--------+-------------+----------------------+");
-        for (Movie movie : movies) {
-            System.out.println(movie);
-        }
+//        for (Movie movie : movies) {
+//            System.out.println(movie);
+//        }
 //        System.out.println("Введите название фильма: ");
 //        String searchQuery = sc.nextLine();
 //        List<Movie> foundMovies = MovieService.searchByName(movies, searchQuery);
@@ -31,7 +31,7 @@ public class Main {
 //        for (Movie movie : sortedDesc) {
 //            System.out.println(movie);
 //        }
-        List<Movie> sortedName = MovieSort.sortByNameAsc(movies);
+        List<Movie> sortedName = MovieSort.sortByDirectorDesc(movies);
         for (Movie movie : sortedName) {
             System.out.println(movie);
         }

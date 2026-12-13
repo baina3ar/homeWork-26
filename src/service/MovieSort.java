@@ -47,4 +47,28 @@ public class MovieSort {
         });
         return sorted;
     }
+    public static List<Movie> sortByDirectorAsc(List<Movie> movies) {
+        List<Movie> sorted = new ArrayList<>(movies);
+        sorted.sort(new Comparator<Movie>() {
+            @Override
+            public int compare(Movie o1, Movie o2) {
+                String d1 = o1.getDirector().getFullName();
+                String d2 = o2.getDirector().getFullName();
+                return d1.compareToIgnoreCase(d2);
+            }
+        });
+        return sorted;
+    }
+    public static List<Movie> sortByDirectorDesc(List<Movie> movies) {
+        List<Movie> sorted = new ArrayList<>(movies);
+        sorted.sort(new Comparator<Movie>() {
+            @Override
+            public int compare(Movie o1, Movie o2) {
+                String d1 = o1.getDirector().getFullName();
+                String d2 = o2.getDirector().getFullName();
+                return d2.compareToIgnoreCase(d1);
+            }
+        });
+        return sorted;
+    }
 }
