@@ -1,12 +1,13 @@
 import fileRead.FileRead;
 import models.Movie;
 import service.MovieService;
+import service.MovieSort;
 
 import java.util.List;
 import java.util.Scanner;
 
 public class Main {
-    static void main(String[] args) {
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         List<Movie> movies = FileRead.readMovies();
         System.out.println("+---------------------------------------------+--------+-------------+----------------------+");
@@ -20,6 +21,14 @@ public class Main {
         String searchQuery = sc.nextLine();
         List<Movie> foundMovies = MovieService.searchByName(movies, searchQuery);
         for (Movie movie : foundMovies) {
+            System.out.println(movie);
+        }
+        List<Movie> sortedAsc = MovieSort.sortByYearAsc(movies);
+        for (Movie movie : sortedAsc) {
+            System.out.println(movie);
+        }
+        List<Movie> sortedDesc = MovieSort.sortByYearDesc(movies);
+        for (Movie movie : sortedDesc) {
             System.out.println(movie);
         }
     }
