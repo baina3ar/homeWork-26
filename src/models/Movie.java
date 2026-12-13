@@ -31,11 +31,7 @@ public class Movie {
 
     @Override
     public String toString() {
-        return "Movie{" +
-                "name='" + name + '\'' +
-                ", year=" + year +
-                ", description='" + description + '\'' +
-                ", director=" + director +
-                '}';
+        return String.format("| %-43s | %-6d | %-11s | %-20s |",
+                name, year, description, director);
     }
 }
