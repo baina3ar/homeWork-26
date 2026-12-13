@@ -27,4 +27,24 @@ public class MovieSort {
         });
         return sorted;
     }
+    public static List<Movie> sortByNameAsc(List<Movie> movies) {
+        List<Movie> sorted = new ArrayList<>(movies);
+        sorted.sort(new Comparator<Movie>() {
+            @Override
+            public int compare(Movie o1, Movie o2) {
+                return o1.getName().compareToIgnoreCase(o2.getName());
+            }
+        });
+        return sorted;
+    }
+    public static List<Movie> sortByNameDesc(List<Movie> movies) {
+        List<Movie> sorted = new ArrayList<>(movies);
+        sorted.sort(new Comparator<Movie>() {
+            @Override
+            public int compare(Movie o1, Movie o2) {
+                return o2.getName().compareToIgnoreCase(o1.getName());
+            }
+        });
+        return sorted;
+    }
 }

@@ -17,18 +17,22 @@ public class Main {
         for (Movie movie : movies) {
             System.out.println(movie);
         }
-        System.out.println("Введите название фильма: ");
-        String searchQuery = sc.nextLine();
-        List<Movie> foundMovies = MovieService.searchByName(movies, searchQuery);
-        for (Movie movie : foundMovies) {
-            System.out.println(movie);
-        }
-        List<Movie> sortedAsc = MovieSort.sortByYearAsc(movies);
-        for (Movie movie : sortedAsc) {
-            System.out.println(movie);
-        }
-        List<Movie> sortedDesc = MovieSort.sortByYearDesc(movies);
-        for (Movie movie : sortedDesc) {
+//        System.out.println("Введите название фильма: ");
+//        String searchQuery = sc.nextLine();
+//        List<Movie> foundMovies = MovieService.searchByName(movies, searchQuery);
+//        for (Movie movie : foundMovies) {
+//            System.out.println(movie);
+//        }
+//        List<Movie> sortedAsc = MovieSort.sortByYearAsc(movies);
+//        for (Movie movie : sortedAsc) {
+//            System.out.println(movie);
+//        }
+//        List<Movie> sortedDesc = MovieSort.sortByYearDesc(movies);
+//        for (Movie movie : sortedDesc) {
+//            System.out.println(movie);
+//        }
+        List<Movie> sortedName = MovieSort.sortByNameAsc(movies);
+        for (Movie movie : sortedName) {
             System.out.println(movie);
         }
     }
