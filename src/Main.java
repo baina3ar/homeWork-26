@@ -21,7 +21,10 @@ public class Main {
 //        System.out.println("Введите название фильма: ");
 //        String searchQuery = sc.nextLine();
 //        List<Movie> foundMovies = MovieService.searchByName(movies, searchQuery);
-        CastMember.printCast(movies);
+//        CastMember.printCast(movies);
+        System.out.println("Введите имя актера: ");
+        String actorName = sc.nextLine();
+        MovieService.printActor(movies, actorName);
 
     }
 }

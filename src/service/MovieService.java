@@ -63,4 +63,29 @@ public class MovieService {
         }
         return result;
     }
+    public static void printActor(List<Movie> movies, String actorName) {
+        if (actorName == null || actorName.trim().isEmpty()) {
+            System.out.println("Вы не ввели имя актёра.");
+            return;
+        }
+        String lowerQuery = actorName.toLowerCase().trim();
+        boolean found = false;
+        System.out.printf("| %-43s | %-20s |%n", "Фильм", "Роль");
+        System.out.println("+---------------------------------------------+----------------------+");
+        for (Movie movie : movies) {
+            if (movie.getCast() != null) {
+                for (CastMember member : movie.getCast()) {
+                    if (member.getFullName() != null &&
+                            member.getFullName().toLowerCase().contains(lowerQuery)) {
+                        System.out.printf("| %-43s | %-20s |%n",
+                                movie.getName().trim(), member.getRole().trim());
+                        found = true;
+                    }
+                }
+            }
+        }
+        if (!found) {
+            System.out.printf("| %-66s |%n", "Актёр '" + actorName + "' не найден.");
+        }
+    }
 }
